@@ -25,14 +25,13 @@ title: Distal Forearm Fracture Model
 
 A Colles fracture is one of the most common wrist injuries, and residents need to practice reducing one before they do it on a patient. The training models hospitals can buy are expensive, fragile, and anatomically inaccurate, which makes them hard to justify investing in.
 
-Dr. Josh Broder and engineer David Mercer asked our team to take an existing prototype and turn it into something Duke Hospital could actually train on. That prototype had a 3D-printed hand and forearm with a spring to replicate force and a "step" mechanism to mimic the fracture, but it moved horizontally in a way a real reduction does not, and it let a resident reach the end position without performing the correct sequence of motions. It taught the destination, not the manuver.
+Dr. Josh Broder and engineer David Mercer asked our team to take an existing prototype and turn it into something Duke Hospital could actually train on. That prototype had a 3D-printed hand and forearm with a spring to replicate force and a "step" mechanism to mimic the fracture, but it moved horizontally in a way a real reduction does not, and it let a resident reach the end position without performing the correct sequence of motions. It taught the destination, not the maneuver.
 
 ## Designing without a reference
 
-The existing prototype gave us a printed hand and forearm and a force mechanism.
 Everything that does the training, the part that decides what motion the user is required to perform, we had to design from nothing.
 
-The real difficulty was not mechanical. None of us had ever performed a reduction or watched one performed in person. Our references were YouTube videos not detailed enough to teach a surgical resident, and one conversation with Dr. Broder, who sketched the movement for us and demonstrated it on a volunteer's hand. He could only approximate it: performing the actual manoeuvre at the force it requires would have injured the person he was demonstrating on. So the target motion, the thing our entire mechanism had to enforce, was something we had never directly observed and could not have observed safely.
+The real difficulty was not mechanical. None of us had ever performed a reduction or watched one performed in person. Our references were YouTube videos not detailed enough to teach a surgical resident, and one conversation with Dr. Broder, who sketched the movement for us and demonstrated it on a volunteer's hand. He could only approximate it: performing the actual maneuver at the force it requires would have injured the person he was demonstrating on. So the target motion, the thing our entire mechanism had to enforce, was something we had never directly observed and could not have observed safely.
 
 We worked forward from that anyway. Early versions kept the original step mechanism and tried to constrain it further, which never resolved the underlying problem that a step tells you where to finish rather than how to get there. The maze came out of abandoning that approach entirely, and then we iterated the maze itself dozens of times, varying both the path shape and how it was built, before arriving at the version that felt right to the physicians who tested it.
 
@@ -57,13 +56,13 @@ Force comes from a tensioned wire pulling the rod in the opposite direction, so 
 
 I did most of the mechanical design. The team generated ideas together, but the two decisions that define how the device works were mine.
 
-**The rod profile.** The original mechanism used a circular rod. In theory the maze forces the hand along the correct path, but a circle lets the hand rotate freely around it, so a user could keep the wrist straight and simply wiggle and pull the hand through. The path was technically still being followed, but none of the flexion and extension the real manoeuvre demands was required, which means the maze was training nothing. Switching to a square rod gave the mechanism flat faces to bear against, locking the wrist orientation to the path. Now the only way through is the motion itself.
+**The rod profile.** The original mechanism used a circular rod. In theory the maze forces the hand along the correct path, but a circle lets the hand rotate freely around it, so a user could keep the wrist straight and simply wiggle and pull the hand through. The path was technically still being followed, but none of the flexion and extension the real maneuver demands was required, which means the maze was training nothing. Switching to a square rod gave the mechanism flat faces to bear against, locking the wrist orientation to the path. Now the only way through is the motion itself.
 
 **The maze path itself.** I designed the geometry that enforces the reduction sequence, then iterated it physically: printing a version, sanding, assembling, testing the motion by hand, and going back to CAD. That print, sand, assemble, test, revise loop ran dozens of times across the semester, and I ran most of them. The maze went through roughly fifty variations in shape and construction before we settled.
 
 ## Testing
 
-We defined five criteria with numeric targets and tested each one rather than assessing the model by eye.
+We defined six criteria with numeric targets and tested each one rather than assessing the model by eye.
 
 | Criterion | Method | Target | Result |
 |---|---|---|---|
@@ -91,7 +90,7 @@ The two criteria that mattered most both passed: physicians rated both the motio
 
 ### The two failures
 
-**Reset took 10.3 seconds against a 5 second target**, more than double. That matters more than it sounds: a training device that takes ten seconds to reset between attempts halves how many reductions a resident can practice in a session. The maze is what causes it, since the rod has to travel back through the same constrained path that makes the device work in the first place. Fixing it means finding a way to release the rod without discarding the guidance.
+**Reset took 10.3 seconds against a 5 second target**, more than double. That matters more than it sounds: a training device that takes ten seconds to reset between attempts significantly cuts how many reductions a resident can practice in a session in a session. The maze is what causes it, since the rod has to travel back through the same constrained path that makes the device work in the first place. Fixing it means finding a way to release the rod without discarding the guidance.
 
 **Realism scored 3.1 against a 3.5 target** with 35 blindfolded participants. The mechanism feels right and the material does not: rigid printed plastic under a neoprene sleeve is not skin. Silicone over the fracture zone is the obvious next step.
 
